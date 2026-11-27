@@ -428,3 +428,17 @@ Used on the **Auteur v2** site (`6b04108b072b4b093520c8c9`, auteur-v2.webflow.io
 - Settings are saved in localStorage `auteur-fx`. **copy** puts them on the clipboard as JSON.
 - Overlays are moved inside `.page-wrapper` at z-index 998/999. The wrapper has `isolation: isolate` (route map), so overlays outside it would sit above the nav (z-index 1000).
 - Loaded as a registered hosted script (with SRI), pinned to a commit SHA, from branch `auteur-fx`.
+
+---
+
+## scripts/auteur-filters.js — Auteur photographic filters (production)
+
+The settings Amit chose in the auteur-fx menu on 27 Nov 2026, built in for every visitor on Auteur v2. It replaces auteur-fx.js on the site.
+
+- Split-tone grade at 0.28 on every non-SVG `img` and `video` inside `.page-wrapper` (SVG filter `#auteur-grade`, applied with CSS).
+- Light leaks at opacity 0.26 (speed 0.64, so cycles of 8.8/11.1/14.1s), no flicker, z-index 998.
+- Vignette strength 0.07 (Night, size 45, softness 45, breathing 0.25, drift 30px, 9s cycle), z-index 999.
+- All layers are injected inside `.page-wrapper` so the nav (z-index 1000) stays on top.
+- Reduced motion: everything is still.
+- `?nofilters` in the URL shows the page without the filters (for before/after).
+- **To remove:** take the AuteurFilters script off the Auteur v2 site scripts and publish.
