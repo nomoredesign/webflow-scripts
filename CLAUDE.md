@@ -414,3 +414,17 @@ curl -s -H "Authorization: token YOUR_TOKEN" \
 ```
 ```
 
+
+---
+
+## scripts/auteur-fx.js — Auteur photographic filter menu (client site, tuning only)
+
+Used on the **Auteur v2** site (`6b04108b072b4b093520c8c9`, auteur-v2.webflow.io), not nomoredesign.
+
+- Does nothing for visitors. `?fx` in the URL sets `sessionStorage['auteur-fx-tune']` and shows a "Photo filters" menu (bottom right) for the rest of the session; **close** clears it.
+- Effects:
+  - Photos only (img and video wider than 150px): split-tone grade, halation, film grain (SVG filter `#afx`), developing reveal (CSS filter transition on scroll-in).
+  - Whole page: light leaks (with speed and flicker), vignette and animated grain. The vignette and grain are the AuteurVignette and AuteurNoise layers, embedded.
+- Settings are saved in localStorage `auteur-fx`. **copy** puts them on the clipboard as JSON.
+- Overlays are moved inside `.page-wrapper` at z-index 998/999. The wrapper has `isolation: isolate` (route map), so overlays outside it would sit above the nav (z-index 1000).
+- Loaded as a registered hosted script (with SRI), pinned to a commit SHA, from branch `auteur-fx`.
